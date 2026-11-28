@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Enrolments')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('COD', 'enrolments')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Student Enrolments</h1>
+            <p>All registration records and management</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="card">
+            <div class="card-header" th:text="${registrations.size()} + ' records'">Records</div>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Status</th>
+                    <th>Registered At</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${registrations}">
+                    <td th:text="${r.id}">1</td>
+                    <td th:text="${r.student.username} + ' – ' + ${r.student.fullName}">STU001</td>
+                    <td th:text="${r.course.courseCode} + ' (' + ${r.course.title} + ')'">CCS3201</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${r.status.name() == 'CONFIRMED'} ? 'badge-success' :
+                                               (${r.status.name() == 'DROPPED'} ? 'badge-danger' : 'badge-warning')"
+                              th:text="${r.status}">CONFIRMED</span>
+                    </td>
+                    <td th:text="${#temporals.format(r.registeredAt, 'dd MMM yyyy HH:mm')}">date</td>
+                    <td style="display:flex;gap:0.4rem">
+                        <form th:if="${r.status.name() != 'CONFIRMED'}" th:action="@{/cod/enrolments/{id}/approve(id=${r.id})}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                        </form>
+                        <form th:if="${r.status.name() == 'CONFIRMED'}" th:action="@{/cod/enrolments/{id}/cancel(id=${r.id})}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Cancel this registration?')">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

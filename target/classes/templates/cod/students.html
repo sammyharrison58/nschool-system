@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Students')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('COD', 'students')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Students</h1>
+            <p>Register students and manage credit limits</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Register Student Form -->
+        <div class="card">
+            <div class="card-header">Register New Student</div>
+            <div class="card-body">
+                <form th:action="@{/cod/students/add}" method="post" class="inline-form">
+                    <div class="form-group">
+                        <label>Student ID / Reg</label>
+                        <input type="text" name="username" required placeholder="STU006">
+                    </div>
+                    <div class="form-group" style="flex:2">
+                        <label>Full Name</label>
+                        <input type="text" name="fullName" required placeholder="Student Name">
+                    </div>
+                    <div class="form-group" style="flex:2">
+                        <label>Email</label>
+                        <input type="email" name="email" required placeholder="student@student.uni.ac.ke">
+                    </div>
+                    <div class="form-group">
+                        <label>Min Cr</label>
+                        <input type="number" name="minCredits" value="12" min="0" max="30" style="width:70px">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Cr</label>
+                        <input type="number" name="maxCredits" value="24" min="1" max="40" style="width:70px">
+                    </div>
+                    <button type="submit" class="btn btn-success">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">All Students</div>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Min Credits</th>
+                    <th>Max Credits</th>
+                    <th>Update</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${students}">
+                    <td th:text="${s.username}">STU001</td>
+                    <td th:text="${s.fullName}">Name</td>
+                    <td th:text="${s.email}">email</td>
+                    <td colspan="3">
+                        <form th:action="@{/cod/students/credits}" method="post"
+                              style="display:flex;gap:0.5rem;align-items:center">
+                            <input type="hidden" name="studentId" th:value="${s.id}">
+                            <input type="number" name="minCredits" th:value="${s.minCredits}"
+                                   min="0" max="30" style="width:70px;padding:0.35rem;border-radius:6px;border:1px solid var(--border)">
+                            <input type="number" name="maxCredits" th:value="${s.maxCredits}"
+                                   min="1" max="40" style="width:70px;padding:0.35rem;border-radius:6px;border:1px solid var(--border)">
+                            <button type="submit" class="btn btn-sm btn-outline">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

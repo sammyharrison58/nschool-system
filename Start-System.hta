@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRSS System Launcher</title>
+    <HTA:APPLICATION 
+        APPLICATIONNAME="CRSS System Launcher"
+        BORDER="thin"
+        BORDERSTYLE="normal"
+        CAPTION="yes"
+        ICON=""
+        MAXIMIZEBUTTON="no"
+        MINIMIZEBUTTON="yes"
+        SHOWINTASKBAR="yes"
+        SINGLEINSTANCE="yes"
+        SYSMENU="yes"
+        WINDOWSTATE="normal"
+        SCROLL="no"
+    />
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; padding: 24px; width: 620px; height: 580px; }
+        .header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 20px; }
+        .logo h1 { font-size: 24px; font-weight: 700; color: #38bdf8; letter-spacing: -0.5px; }
+        .logo p { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+        .badge { padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        .badge-online { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .badge-offline { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .dot-green { background: #22c55e; }
+        .dot-red { background: #ef4444; }
+
+        .btn-group { display: flex; gap: 12px; margin-bottom: 20px; }
+        .btn { flex: 1; padding: 12px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-align: center; text-decoration: none; transition: 0.15s ease; }
+        .btn-primary { background: #0284c7; color: white; }
+        .btn-primary:hover { background: #0369a1; }
+        .btn-success { background: #16a34a; color: white; }
+        .btn-success:hover { background: #15803d; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-secondary { background: #334155; color: #e2e8f0; }
+        .btn-secondary:hover { background: #475569; }
+
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+        .card-title { font-size: 13px; text-transform: uppercase; font-weight: 700; color: #94a3b8; margin-bottom: 12px; letter-spacing: 0.5px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #334155; }
+        th { color: #94a3b8; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        code { background: #0f172a; padding: 3px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #38bdf8; font-size: 12px; }
+
+        .footer { font-size: 11px; color: #64748b; text-align: center; margin-top: 14px; }
+        #log-area { font-family: Consolas, monospace; font-size: 12px; color: #94a3b8; background: #0b1120; padding: 10px; border-radius: 6px; height: 50px; overflow-y: auto; border: 1px solid #1e293b; margin-bottom: 12px; }
+    </style>
+    <script>
+        window.resizeTo(650, 620);
+
+        function log(msg) {
+            var el = document.getElementById("log-area");
+            if (el) {
+                el.innerText = msg;
+            }
+        }
+
+        function runStartBatch() {
+            log("Starting CRSS Web server... please wait a few seconds...");
+            try {
+                var shell = new ActiveXObject("WScript.Shell");
+                shell.Run("cmd.exe /c Start-System.bat", 1, false);
+            } catch (e) {
+                log("Error executing launcher: " + e.message);
+            }
+        }
+
+        function openBrowser() {
+            log("Opening http://localhost:8081...");
+            try {
+                var shell = new ActiveXObject("WScript.Shell");
+                shell.Run("cmd.exe /c start http://localhost:8081", 0, false);
+            } catch (e) {
+                log("Error opening browser: " + e.message);
+            }
+        }
+
+        function stopServer() {
+            log("Stopping server on port 8081...");
+            try {
+                var shell = new ActiveXObject("WScript.Shell");
+                shell.Run('powershell -Command "Get-NetTCPConnection -LocalPort 8081 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }"', 0, true);
+                log("Server stopped successfully.");
+            } catch (e) {
+                log("Error stopping server: " + e.message);
+            }
+        }
+
+        function openH2() {
+            log("Opening H2 Console...");
+            try {
+                var shell = new ActiveXObject("WScript.Shell");
+                shell.Run("cmd.exe /c start http://localhost:8081/h2-console", 0, false);
+            } catch (e) {
+                log("Error opening H2 console: " + e.message);
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <h1>CRSS Web System</h1>
+            <p>Course Registration &amp; Scheduling System (CCS 3201)</p>
+        </div>
+        <div class="badge badge-online">
+            <span class="status-dot dot-green"></span> Port 8081
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-primary" onclick="runStartBatch()">▶ Start System</button>
+        <button class="btn btn-success" onclick="openBrowser()">🌐 Open Browser</button>
+        <button class="btn btn-secondary" onclick="openH2()">🗄️ Database (H2)</button>
+        <button class="btn btn-danger" onclick="stopServer()">⏹ Stop</button>
+    </div>
+
+    <div class="card-title">Console Status</div>
+    <div id="log-area">Ready. Click 'Start System' or 'Open Browser' to begin.</div>
+
+    <div class="card">
+        <div class="card-title">Default Demo Accounts</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Capabilities</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Student</strong></td>
+                    <td><code>STU001</code></td>
+                    <td><code>stu123</code></td>
+                    <td>Register, Drop, Personal Timetable with Venues</td>
+                </tr>
+                <tr>
+                    <td><strong>Lecturer</strong></td>
+                    <td><code>LEC001</code></td>
+                    <td><code>lec123</code></td>
+                    <td>Teaching Schedule, Enrolled Students, Confirm</td>
+                </tr>
+                <tr>
+                    <td><strong>CoD</strong></td>
+                    <td><code>COD001</code></td>
+                    <td><code>cod123</code></td>
+                    <td>Courses, Assign Lecturers, Generate Timetable</td>
+                </tr>
+                <tr>
+                    <td><strong>Time Tabler</strong></td>
+                    <td><code>TT001</code></td>
+                    <td><code>tt123</code></td>
+                    <td>Master Timetable, Room &amp; Slot Editing</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        SPAS CRSS Web 1.0.0 &bull; Java 17 &amp; Spring Boot 3.2.5 &bull; Local Port 8081
+    </div>
+</body>
+</html>
