@@ -1,48 +1,59 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Time Tabler Dashboard')}"></head>
+<head th:replace="~{fragments/layout :: head('Time Tabler Overview')}"></head>
 <body>
 <div class="app-layout">
     <div th:replace="~{fragments/layout :: sidebar('TIMETABLER', 'dashboard')}"></div>
 
     <div class="main-content">
+        <div th:replace="~{fragments/layout :: topbar('Time Tabler Dashboard')}"></div>
+
         <div class="page-header">
             <h1 th:text="'Welcome, ' + ${timetabler.fullName}">Welcome</h1>
-            <p th:text="'Time Tabler – ' + ${semester}">Semester</p>
+            <p th:text="'Appointed Departmental Time Tabler • ' + ${semester}">Semester</p>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="label">Total Courses</div>
                 <div class="value" th:text="${courseCount}">0</div>
+                <div class="sub-label">Current semester offerings</div>
             </div>
-            <div class="stat-card">
-                <div class="label">Scheduled</div>
+            <div class="stat-card stat-success">
+                <div class="label">Scheduled Slots</div>
                 <div class="value" th:text="${scheduledCount}">0</div>
+                <div class="sub-label">Assigned day, time &amp; venue</div>
             </div>
-            <div class="stat-card">
-                <div class="label">Unscheduled</div>
+            <div class="stat-card stat-warning">
+                <div class="label">Unscheduled Courses</div>
                 <div class="value" th:text="${unscheduledCount}">0</div>
+                <div class="sub-label">Pending time/room allocation</div>
             </div>
         </div>
 
         <div class="card">
-            <div class="card-header">Quick Actions</div>
+            <div class="card-header">Quick Timetabler Actions</div>
             <div class="card-body" style="display:flex;gap:1rem;flex-wrap:wrap">
-                <a th:href="@{/timetabler/master}" class="btn btn-primary">View Master Timetable</a>
-                <a th:href="@{/timetabler/edit}" class="btn btn-outline">Create / Edit Schedules</a>
+                <a th:href="@{/timetabler/master}" class="btn btn-primary">
+                    <span>📅</span> View Master Timetable
+                </a>
+                <a th:href="@{/timetabler/edit}" class="btn btn-outline">
+                    <span>✏️</span> Create / Edit Course Schedules
+                </a>
             </div>
         </div>
 
         <div class="card">
-            <div class="card-header">Your Role</div>
+            <div class="card-header">Time Tabler Mandate &amp; Domain Rules</div>
             <div class="card-body">
-                <p style="color:var(--text-muted);font-size:0.95rem">
-                    As Time Tabler you build and maintain the <strong>master timetable</strong>.
-                    Assign day, time and room to each course. Changes are immediately visible
-                    to students and lecturers on their personal timetables.
-                    The system prevents room and lecturer double-booking.
+                <p style="color:var(--text-muted);font-size:0.95rem; line-height: 1.6;">
+                    As the appointed Time Tabler, you manage the central master schedule. Every slot saved is immediately reflected on student and lecturer portals across the university. The system actively enforces:
                 </p>
+                <ul style="margin-top: 0.75rem; margin-left: 1.5rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;">
+                    <li><strong>DR-01:</strong> No student enrolled in overlapping classes.</li>
+                    <li><strong>DR-02:</strong> No lecturer double-booked at the same time slot.</li>
+                    <li><strong>DR-03:</strong> Rooms cannot be double-booked or over-allocated.</li>
+                </ul>
             </div>
         </div>
     </div>

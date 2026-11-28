@@ -1,26 +1,31 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('My Timetable')}"></head>
+<head th:replace="~{fragments/layout :: head('My Weekly Timetable')}"></head>
 <body>
 <div class="app-layout">
     <div th:replace="~{fragments/layout :: sidebar('STUDENT', 'timetable')}"></div>
 
     <div class="main-content">
-        <div class="page-header">
-            <h1>Weekly Timetable</h1>
-            <p th:text="${credits} + ' credits across ' + ${registrations.size()} + ' units'">Credits</p>
+        <div th:replace="~{fragments/layout :: topbar('Weekly Timetable')}"></div>
+
+        <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <h1>Personal Weekly Timetable</h1>
+                <p th:text="${credits} + ' total credits across ' + ${registrations.size()} + ' confirmed course units'">Credits</p>
+            </div>
+            <button onclick="window.print()" class="btn btn-outline">🖨️ Print Timetable</button>
         </div>
 
         <div class="timetable-grid">
             <div th:each="entry : ${timetable}" class="day-column">
                 <div class="day-header" th:text="${entry.key}">Monday</div>
                 <div class="day-body">
-                    <div th:if="${entry.value.empty}" class="empty-day">Free</div>
+                    <div th:if="${entry.value.empty}" class="empty-day">No Lectures</div>
                     <div th:each="slot : ${entry.value}" class="slot">
                         <div class="time" th:text="${slot.time}">08:00–10:00</div>
                         <div class="code" th:text="${slot.code}">CCS3201</div>
-                        <div th:text="${slot.title}">Title</div>
-                        <div class="room" th:text="'Room: ' + ${slot.room}">Room</div>
+                        <div class="title" th:text="${slot.title}">Title</div>
+                        <div class="room" th:text="'📍 ' + ${slot.room}">Room</div>
                     </div>
                 </div>
             </div>

@@ -6,38 +6,64 @@
     <div th:replace="~{fragments/layout :: sidebar('STUDENT', 'courses')}"></div>
 
     <div class="main-content">
+        <div th:replace="~{fragments/layout :: topbar('Course Registration')}"></div>
+
         <div class="page-header">
             <h1>Course Registration</h1>
-            <p th:text="'Select courses for ' + ${semester}">Semester</p>
+            <p th:text="'Department of Computer Science • Select units to register for ' + ${semester}">Semester</p>
         </div>
 
         <div th:if="${success}" class="alert alert-success" style="white-space:pre-line" th:text="${success}"></div>
         <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
 
+        <!-- Filter Bar -->
+        <div class="card" style="margin-bottom: 1.25rem;">
+            <div class="card-body" style="padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 240px; position: relative;">
+                    <input type="text" id="courseSearch" placeholder="🔍 Search courses by code, title, lecturer or venue..." 
+                           style="width: 100%; padding: 0.65rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem;"
+                           onkeyup="filterCourses()">
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.85rem; color: var(--text-muted);">
+                    <span>Selection Total:</span>
+                    <strong id="selectedCreditsCount" style="color: var(--primary); font-size: 1rem;">0</strong> Credits
+                </div>
+            </div>
+        </div>
+
         <form th:action="@{/student/register}" method="post">
             <div class="card">
                 <div class="card-header">
-                    Available Courses
-                    <button type="submit" class="btn btn-sm btn-primary">Register Selected</button>
+                    <span>Available Courses Offering</span>
+                    <button type="submit" class="btn btn-primary" id="submitRegBtn">Register Selected Units</button>
                 </div>
                 <div class="card-body">
-                    <div class="checkbox-list">
-                        <label th:each="c : ${courses}" class="checkbox-item"
-                               th:classappend="${registeredCodes.contains(c.courseCode)} ? 'registered'">
+                    <div class="checkbox-list" id="coursesList">
+                        <label th:each="c : ${courses}" class="checkbox-item course-card-item"
+                               th:classappend="${registeredCodes.contains(c.courseCode)} ? 'registered'"
+                               th:data-credits="${c.creditHours}">
                             <input type="checkbox" name="courseCodes" th:value="${c.courseCode}"
-                                   th:disabled="${registeredCodes.contains(c.courseCode)}">
+                                   th:disabled="${registeredCodes.contains(c.courseCode)}"
+                                   onchange="updateCreditSum()">
                             <div class="course-info">
-                                <div class="code" th:text="${c.courseCode}">CCS3201</div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span class="code" th:text="${c.courseCode}">CCS3201</span>
+                                    <span th:if="${registeredCodes.contains(c.courseCode)}" class="badge badge-success">✓ Registered</span>
+                                    <span th:if="${!registeredCodes.contains(c.courseCode)}" class="badge badge-info" th:text="${c.creditHours} + ' Credits'">3 Cr</span>
+                                </div>
                                 <div class="title" th:text="${c.title}">Title</div>
                                 <div class="meta">
-                                    <span th:text="${c.creditHours} + ' credits'"></span> ·
-                                    <span th:text="${c.remainingSeats} + '/' + ${c.capacity} + ' seats'"></span> ·
-                                    <span th:text="${c.lecturer != null ? c.lecturer.fullName : 'Unassigned'}"></span> ·
-                                    <span th:if="${c.schedule != null}" th:text="'Venue: ' + ${c.schedule.room} + ' (' + ${c.schedule.timeSlot} + ')'">Venue</span>
-                                    <span th:if="${c.schedule == null}" style="color:var(--text-muted)">Venue: TBD</span>
-                                    <span th:if="${!c.prerequisites.empty}">
-                                        · Prereq: <span th:text="${#strings.listJoin(c.prerequisites, ', ')}"></span>
+                                    <span th:text="${c.remainingSeats} + '/' + ${c.capacity} + ' seats available'"></span> &bull;
+                                    <span th:text="${c.lecturer != null ? c.lecturer.fullName : 'Lecturer Unassigned'}"></span><br>
+                                    <span th:if="${c.schedule != null}" style="color: #047857; font-weight: 600;">
+                                        📍 Venue: <span th:text="${c.schedule.room} + ' (' + ${c.schedule.timeSlot} + ')'"></span>
                                     </span>
+                                    <span th:if="${c.schedule == null}" style="color: var(--text-muted)">
+                                        📍 Venue: TBD
+                                    </span>
+                                    <div th:if="${!c.prerequisites.empty}" style="margin-top: 4px; color: #b45309; font-weight: 600;">
+                                        ⚠️ Prerequisite: <span th:text="${#strings.listJoin(c.prerequisites, ', ')}"></span>
+                                    </div>
                                 </div>
                             </div>
                         </label>
@@ -47,5 +73,28 @@
         </form>
     </div>
 </div>
+
+<script>
+    function filterCourses() {
+        const query = document.getElementById('courseSearch').value.toLowerCase();
+        const items = document.querySelectorAll('.course-card-item');
+        items.forEach(item => {
+            const text = item.innerText.toLowerCase();
+            item.style.display = text.includes(query) ? 'flex' : 'none';
+        });
+    }
+
+    function updateCreditSum() {
+        const checkboxes = document.querySelectorAll('input[name="courseCodes"]:checked');
+        let total = 0;
+        checkboxes.forEach(cb => {
+            const card = cb.closest('.course-card-item');
+            if (card) {
+                total += parseInt(card.getAttribute('data-credits') || 0);
+            }
+        });
+        document.getElementById('selectedCreditsCount').innerText = total;
+    }
+</script>
 </body>
 </html>

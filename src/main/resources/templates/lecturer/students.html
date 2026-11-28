@@ -6,6 +6,7 @@
     <div th:replace="~{fragments/layout :: sidebar('LECTURER', 'dashboard')}"></div>
 
     <div class="main-content">
+        <div th:replace="~{fragments/layout :: topbar('Student List')}"></div>
         <div class="page-header">
             <h1 th:text="'Students – ' + ${course.courseCode}">Students</h1>
             <p th:text="${course.title}">Title</p>

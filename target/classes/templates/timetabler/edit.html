@@ -6,6 +6,7 @@
     <div th:replace="~{fragments/layout :: sidebar('TIMETABLER', 'edit')}"></div>
 
     <div class="main-content">
+        <div th:replace="~{fragments/layout :: topbar('Edit Schedules')}"></div>
         <div class="page-header">
             <h1>Create / Edit Schedules</h1>
             <p th:text="'Assign day, time and room for ' + ${semester}">Semester</p>

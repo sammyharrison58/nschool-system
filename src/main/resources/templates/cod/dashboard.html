@@ -6,36 +6,53 @@
     <div th:replace="~{fragments/layout :: sidebar('COD', 'dashboard')}"></div>
 
     <div class="main-content">
+        <div th:replace="~{fragments/layout :: topbar('CoD Dashboard')}"></div>
+
         <div class="page-header">
-            <h1 th:text="'Welcome, ' + ${cod.fullName}">Welcome</h1>
-            <p>Chairman of Department – Overview</p>
+            <h1 th:text="'Welcome, ' + ${cod.fullName}">Welcome, Dr. Jane Wambui</h1>
+            <p>Chairman of Department &bull; Academic Management &amp; Scheduling Control</p>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="label">Courses</div>
-                <div class="value" th:text="${courseCount}">0</div>
+                <div class="label">Course Offerings</div>
+                <div class="value" th:text="${courseCount}">8</div>
+                <div class="sub-label">Active this semester</div>
             </div>
-            <div class="stat-card">
-                <div class="label">Students</div>
-                <div class="value" th:text="${studentCount}">0</div>
+            <div class="stat-card stat-accent">
+                <div class="label">Enrolled Students</div>
+                <div class="value" th:text="${studentCount}">5</div>
+                <div class="sub-label">Registered in department</div>
             </div>
-            <div class="stat-card">
-                <div class="label">Lecturers</div>
-                <div class="value" th:text="${lecturerCount}">0</div>
+            <div class="stat-card stat-success">
+                <div class="label">Faculty / Lecturers</div>
+                <div class="value" th:text="${lecturerCount}">3</div>
+                <div class="sub-label">Teaching staff assigned</div>
             </div>
-            <div class="stat-card">
-                <div class="label">Confirmed Enrolments</div>
+            <div class="stat-card stat-warning">
+                <div class="label">Confirmed Registrations</div>
                 <div class="value" th:text="${regCount}">0</div>
+                <div class="sub-label">Approved course slots</div>
             </div>
         </div>
 
         <div class="card">
-            <div class="card-header">Quick Actions</div>
+            <div class="card-header">
+                <span>⚡ Quick Management Actions</span>
+            </div>
             <div class="card-body" style="display:flex;gap:1rem;flex-wrap:wrap">
-                <a th:href="@{/cod/courses}" class="btn btn-primary">Manage Courses</a>
-                <a th:href="@{/cod/enrolments}" class="btn btn-outline">View Enrolments</a>
-                <a th:href="@{/cod/students}" class="btn btn-outline">Manage Students</a>
+                <a th:href="@{/cod/courses}" class="btn btn-primary">
+                    <span>📚</span> Manage Courses &amp; Generate Schedule
+                </a>
+                <a th:href="@{/cod/enrolments}" class="btn btn-outline">
+                    <span>📋</span> Review Student Enrolments
+                </a>
+                <a th:href="@{/cod/students}" class="btn btn-outline">
+                    <span>👥</span> Register Students &amp; Credit Limits
+                </a>
+                <a th:href="@{/cod/staff}" class="btn btn-outline">
+                    <span>👔</span> Appoint Time Tabler
+                </a>
             </div>
         </div>
     </div>

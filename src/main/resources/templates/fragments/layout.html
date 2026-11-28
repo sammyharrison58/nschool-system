@@ -3,74 +3,128 @@
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${title} + ' – CRSS'">CRSS</title>
+    <title th:text="${title} + ' – CRSS Portal'">CRSS</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
 <body>
+
+<!-- Reusable Sidebar -->
 <div th:fragment="sidebar(role, active)" class="sidebar">
     <div class="sidebar-brand">
-        <h2>CRSS</h2>
-        <span>SPAS Portal</span>
+        <div class="brand-icon">🎓</div>
+        <div class="brand-info">
+            <h2>CRSS</h2>
+            <span>SPAS Portal</span>
+        </div>
     </div>
-    <nav class="sidebar-nav">
-        <!-- Student -->
+
+    <div class="sidebar-nav-container">
+        <!-- STUDENT NAVIGATION -->
         <th:block th:if="${role == 'STUDENT'}">
-            <a th:href="@{/student/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
-                <span>📊</span> <span>Dashboard</span>
-            </a>
-            <a th:href="@{/student/courses}" th:classappend="${active == 'courses'} ? 'active'">
-                <span>📚</span> <span>Register Courses</span>
-            </a>
-            <a th:href="@{/student/timetable}" th:classappend="${active == 'timetable'} ? 'active'">
-                <span>📅</span> <span>My Timetable</span>
-            </a>
+            <div class="nav-category">My Academics</div>
+            <nav class="sidebar-nav">
+                <a th:href="@{/student/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                    <span class="nav-icon">📊</span> <span>Overview</span>
+                </a>
+                <a th:href="@{/student/courses}" th:classappend="${active == 'courses'} ? 'active'">
+                    <span class="nav-icon">📝</span> <span>Course Registration</span>
+                </a>
+                <a th:href="@{/student/timetable}" th:classappend="${active == 'timetable'} ? 'active'">
+                    <span class="nav-icon">📅</span> <span>My Weekly Timetable</span>
+                </a>
+            </nav>
         </th:block>
-        <!-- Lecturer -->
+
+        <!-- LECTURER NAVIGATION -->
         <th:block th:if="${role == 'LECTURER'}">
-            <a th:href="@{/lecturer/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
-                <span>📊</span> <span>My Courses</span>
-            </a>
-            <a th:href="@{/lecturer/timetable}" th:classappend="${active == 'timetable'} ? 'active'">
-                <span>📅</span> <span>Teaching Timetable</span>
-            </a>
+            <div class="nav-category">Teaching</div>
+            <nav class="sidebar-nav">
+                <a th:href="@{/lecturer/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                    <span class="nav-icon">📚</span> <span>Assigned Courses</span>
+                </a>
+                <a th:href="@{/lecturer/timetable}" th:classappend="${active == 'timetable'} ? 'active'">
+                    <span class="nav-icon">📅</span> <span>Teaching Schedule</span>
+                </a>
+            </nav>
         </th:block>
-        <!-- CoD -->
+
+        <!-- COD (ADMIN) NAVIGATION -->
         <th:block th:if="${role == 'COD'}">
-            <a th:href="@{/cod/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
-                <span>📊</span> <span>Dashboard</span>
-            </a>
-            <a th:href="@{/cod/courses}" th:classappend="${active == 'courses'} ? 'active'">
-                <span>📚</span> <span>Manage Courses</span>
-            </a>
-            <a th:href="@{/cod/enrolments}" th:classappend="${active == 'enrolments'} ? 'active'">
-                <span>📝</span> <span>Enrolments</span>
-            </a>
-            <a th:href="@{/cod/students}" th:classappend="${active == 'students'} ? 'active'">
-                <span>👥</span> <span>Students</span>
-            </a>
-            <a th:href="@{/cod/staff}" th:classappend="${active == 'staff'} ? 'active'">
-                <span>🗓️</span> <span>Staff / Time Tabler</span>
-            </a>
+            <div class="nav-category">Department Overview</div>
+            <nav class="sidebar-nav">
+                <a th:href="@{/cod/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                    <span class="nav-icon">📊</span> <span>Dashboard</span>
+                </a>
+                <a th:href="@{/cod/courses}" th:classappend="${active == 'courses'} ? 'active'">
+                    <span class="nav-icon">📚</span> <span>Courses &amp; Scheduling</span>
+                </a>
+                <a th:href="@{/cod/enrolments}" th:classappend="${active == 'enrolments'} ? 'active'">
+                    <span class="nav-icon">📋</span> <span>Student Enrolments</span>
+                </a>
+            </nav>
+
+            <div class="nav-category">People &amp; Roles</div>
+            <nav class="sidebar-nav">
+                <a th:href="@{/cod/students}" th:classappend="${active == 'students'} ? 'active'">
+                    <span class="nav-icon">👥</span> <span>Students &amp; Limits</span>
+                </a>
+                <a th:href="@{/cod/staff}" th:classappend="${active == 'staff'} ? 'active'">
+                    <span class="nav-icon">👔</span> <span>Staff &amp; Time Tabler</span>
+                </a>
+            </nav>
         </th:block>
-        <!-- Time Tabler -->
+
+        <!-- TIME TABLER NAVIGATION -->
         <th:block th:if="${role == 'TIMETABLER'}">
-            <a th:href="@{/timetabler/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
-                <span>📊</span> <span>Dashboard</span>
-            </a>
-            <a th:href="@{/timetabler/master}" th:classappend="${active == 'master'} ? 'active'">
-                <span>📅</span> <span>Master Timetable</span>
-            </a>
-            <a th:href="@{/timetabler/edit}" th:classappend="${active == 'edit'} ? 'active'">
-                <span>✏️</span> <span>Create / Edit Schedules</span>
-            </a>
+            <div class="nav-category">Timetabling</div>
+            <nav class="sidebar-nav">
+                <a th:href="@{/timetabler/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                    <span class="nav-icon">📊</span> <span>Overview</span>
+                </a>
+                <a th:href="@{/timetabler/master}" th:classappend="${active == 'master'} ? 'active'">
+                    <span class="nav-icon">📅</span> <span>Master Timetable</span>
+                </a>
+                <a th:href="@{/timetabler/edit}" th:classappend="${active == 'edit'} ? 'active'">
+                    <span class="nav-icon">✏️</span> <span>Edit Slots &amp; Venues</span>
+                </a>
+            </nav>
         </th:block>
-    </nav>
+    </div>
+
+    <!-- User Profile & Session Card -->
     <div class="sidebar-footer">
-        <div class="user-name" th:text="${#authentication.name}">User</div>
-        <div class="user-role" th:text="${role}">Role</div>
-        <a th:href="@{/logout}">Sign out</a>
+        <div class="user-profile">
+            <div class="avatar-circle" th:text="${#strings.substring(#authentication.name, 0, 3)}">ID</div>
+            <div class="user-details">
+                <div class="user-name" th:text="${#authentication.name}">Username</div>
+                <div class="role-pill" th:text="${role}">ROLE</div>
+            </div>
+        </div>
+        <div class="sidebar-actions">
+            <a th:href="@{/logout}" class="btn-signout">
+                <span>🚪</span> Sign out
+            </a>
+        </div>
     </div>
 </div>
+
+<!-- Reusable Top Bar -->
+<div th:fragment="topbar(pageTitle)" class="top-bar">
+    <div class="top-bar-left">
+        <span class="academic-badge">🏛️ Computer Science Dept</span>
+        <span class="dept-tag">Semester: <strong>2026/2027 Sem 1</strong></span>
+    </div>
+    <div class="top-bar-right">
+        <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Quick Switch:</span>
+        <a th:href="@{/demo-switch(username='COD001')}" class="quick-link-pill" title="Switch to CoD / Admin">🏛️ CoD</a>
+        <a th:href="@{/demo-switch(username='STU001')}" class="quick-link-pill" title="Switch to Student">👨‍🎓 Student</a>
+        <a th:href="@{/demo-switch(username='LEC001')}" class="quick-link-pill" title="Switch to Lecturer">👨‍🏫 Lecturer</a>
+        <a th:href="@{/demo-switch(username='TT001')}" class="quick-link-pill" title="Switch to Time Tabler">📅 Timetabler</a>
+    </div>
+</div>
+
 </body>
 </html>
