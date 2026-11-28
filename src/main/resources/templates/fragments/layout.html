@@ -104,9 +104,11 @@
             </div>
         </div>
         <div class="sidebar-actions">
-            <a th:href="@{/logout}" class="btn-signout">
-                <span>🚪</span> Sign out
-            </a>
+            <form th:action="@{/logout}" method="post" style="width:100%">
+                <button type="submit" class="btn-signout" style="width:100%; cursor:pointer;">
+                    <span>🚪</span> Sign out
+                </button>
+            </form>
         </div>
     </div>
 </div>
