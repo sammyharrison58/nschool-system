@@ -50,7 +50,6 @@ public class ScheduleService {
         Set<String> roomBusy = new HashSet<>();
         Set<String> lecturerBusy = new HashSet<>();
 
-        // Existing schedules
         for (Course c : courseRepo.findBySemester(semester)) {
             if (c.getSchedule() != null) {
                 Schedule s = c.getSchedule();

@@ -11,9 +11,9 @@ public class Schedule {
     private Long id;
 
     @Column(name = "schedule_day")
-    private String day;        // Monday, Tuesday...
-    private String startTime;  // 08:00
-    private String endTime;    // 10:00
+    private String day;        
+    private String startTime;  
+    private String endTime;    
     private String room;
 
     @OneToOne(fetch = FetchType.EAGER)
@@ -29,7 +29,6 @@ public class Schedule {
         this.room = room;
     }
 
-    // Getters & Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

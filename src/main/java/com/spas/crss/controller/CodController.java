@@ -217,7 +217,7 @@ public class CodController {
             ra.addFlashAttribute("error", "Not a Time Tabler.");
             return "redirect:/cod/staff";
         }
-        // Revert to Lecturer as default supporting role
+        
         user.setRole(User.Role.LECTURER);
         userRepo.save(user);
         ra.addFlashAttribute("success", user.getFullName() + " role changed to Lecturer.");

@@ -57,13 +57,11 @@ public class RegistrationService {
                     ", Attempting: +" + newCredits + ", Max: " + student.getMaxCredits();
         }
 
-        // Validate capacity, prerequisites, clashes
         for (Course course : toRegister) {
             if (!course.hasSeats()) {
                 return "Error: Course is full – " + course.getCourseCode();
             }
 
-            // Prerequisites
             List<String> missing = new ArrayList<>();
             for (String pre : course.getPrerequisites()) {
                 boolean has = getConfirmedRegistrations(student).stream()
@@ -75,12 +73,10 @@ public class RegistrationService {
                         ": " + String.join(", ", missing);
             }
 
-            // Timetable clash
             String clash = checkClash(student, course);
             if (clash != null) return clash;
         }
 
-        // All good – register
         StringBuilder msg = new StringBuilder("Successfully registered for:\n");
         for (Course course : toRegister) {
             Registration reg = new Registration(student, course, semester);

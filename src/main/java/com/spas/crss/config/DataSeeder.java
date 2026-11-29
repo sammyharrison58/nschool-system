@@ -19,7 +19,7 @@ public class DataSeeder {
                                    ScheduleRepository scheduleRepo,
                                    PasswordEncoder encoder) {
         return args -> {
-            // Users
+            
             User cod = new User("COD001", encoder.encode("cod123"),
                     "Dr. Jane Wambui", "jane.wambui@uni.ac.ke", User.Role.COD, "Computer Science");
             User lec1 = new User("LEC001", encoder.encode("lec123"),
@@ -40,7 +40,6 @@ public class DataSeeder {
             User stu5 = new User("STU005", encoder.encode("stu123"),
                     "Linus Ayieko Omwoyo", "linus@student.uni.ac.ke", User.Role.STUDENT, "Computer Science");
 
-            // Time Tabler
             User tt1 = new User("TT001", encoder.encode("tt123"),
                     "Ms. Grace Njeri", "grace.njeri@uni.ac.ke", User.Role.TIMETABLER, "Computer Science");
 
@@ -72,14 +71,11 @@ public class DataSeeder {
 
             Course c7 = new Course("CCS3302", "Web Application Development", 3, 35, sem);
             c7.setPrerequisites(List.of("CCS3102"));
-            // unassigned on purpose
 
             Course c8 = new Course("MAT2101", "Discrete Mathematics", 3, 50, sem);
-            // unassigned
 
             courseRepo.saveAll(List.of(c1, c2, c3, c4, c5, c6, c7, c8));
 
-            // Pre-assign some schedules
             Schedule s1 = new Schedule("Monday", "08:00", "10:00", "Lab A");
             s1.setCourse(c1); c1.setSchedule(s1);
 

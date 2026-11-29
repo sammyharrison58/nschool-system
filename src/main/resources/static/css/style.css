@@ -61,15 +61,11 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* ==========================================================================
-   APP SHELL & LAYOUT
-   ========================================================================== */
 .app-layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* Sidebar */
 .sidebar {
     width: 270px;
     background: var(--sidebar-bg);
@@ -282,9 +278,6 @@ body {
     color: white;
 }
 
-/* ==========================================================================
-   MAIN CONTENT AREA & TOP BAR
-   ========================================================================== */
 .main-content {
     margin-left: 270px;
     flex: 1;
@@ -376,9 +369,6 @@ body {
     margin-top: 0.35rem;
 }
 
-/* ==========================================================================
-   STATS CARDS
-   ========================================================================== */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -439,7 +429,6 @@ body {
     margin-top: 0.5rem;
 }
 
-/* Credit progress bar */
 .progress-container {
     margin-top: 0.75rem;
     background: #e2e8f0;
@@ -455,9 +444,6 @@ body {
     transition: width 0.4s ease;
 }
 
-/* ==========================================================================
-   CONTENT CARDS
-   ========================================================================== */
 .card {
     background: var(--card-bg);
     border-radius: var(--radius-lg);
@@ -483,9 +469,6 @@ body {
     padding: 1.5rem 1.75rem;
 }
 
-/* ==========================================================================
-   BUTTONS
-   ========================================================================== */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -555,9 +538,6 @@ body {
     border-radius: 6px;
 }
 
-/* ==========================================================================
-   ALERTS
-   ========================================================================== */
 .alert {
     padding: 1rem 1.25rem;
     border-radius: var(--radius-md);
@@ -587,9 +567,6 @@ body {
     border: 1px solid var(--primary-border);
 }
 
-/* ==========================================================================
-   TABLES
-   ========================================================================== */
 .table-responsive {
     width: 100%;
     overflow-x: auto;
@@ -629,7 +606,6 @@ tbody tr:hover {
     background: #f8fafc;
 }
 
-/* Badges */
 .badge {
     display: inline-flex;
     align-items: center;
@@ -647,9 +623,6 @@ tbody tr:hover {
 .badge-info { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
 .badge-muted { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
 
-/* ==========================================================================
-   TIMETABLE GRID
-   ========================================================================== */
 .timetable-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -747,9 +720,6 @@ tbody tr:hover {
     font-style: italic;
 }
 
-/* ==========================================================================
-   FORMS & COURSE CHECKBOX LIST
-   ========================================================================== */
 .form-group {
     margin-bottom: 1.25rem;
 }
@@ -797,7 +767,6 @@ tbody tr:hover {
     min-width: 150px;
 }
 
-/* Course Checkbox Cards */
 .checkbox-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -862,9 +831,6 @@ tbody tr:hover {
     line-height: 1.4;
 }
 
-/* ==========================================================================
-   LOGIN PAGE
-   ========================================================================== */
 .login-page {
     min-height: 100vh;
     display: flex;
@@ -973,7 +939,6 @@ tbody tr:hover {
     margin-top: 2px;
 }
 
-/* Responsive adjustments */
 @media (max-width: 950px) {
     .sidebar { width: 72px; }
     .sidebar-brand h2, .sidebar-brand span, .nav-category, .sidebar-nav a span:not(.nav-icon), .sidebar-footer { display: none; }

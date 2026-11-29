@@ -11,7 +11,7 @@ public class User {
     private Long id;
 
     @Column(unique = true, nullable = false)
-    private String username;          // STU001, LEC001, COD001
+    private String username;          
 
     @Column(nullable = false)
     private String password;
@@ -27,7 +27,6 @@ public class User {
 
     private String department;
 
-    // For students only
     private Integer minCredits = 12;
     private Integer maxCredits = 24;
 
@@ -46,7 +45,6 @@ public class User {
         this.department = department;
     }
 
-    // Getters & Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

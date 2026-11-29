@@ -76,7 +76,6 @@ public class TimeTablerController {
             }
         }
 
-        // Sort slots by time within each day
         for (List<Map<String, String>> slots : byDay.values()) {
             slots.sort(Comparator.comparing(m -> m.get("time")));
         }
@@ -115,13 +114,11 @@ public class TimeTablerController {
             return "redirect:/timetabler/edit";
         }
 
-        // Basic validation: end after start
         if (toMinutes(endTime) <= toMinutes(startTime)) {
             ra.addFlashAttribute("error", "End time must be after start time.");
             return "redirect:/timetabler/edit";
         }
 
-        // Check room clash
         for (Course other : courseRepo.findBySemester(SEMESTER)) {
             if (other.getId().equals(courseId)) continue;
             Schedule os = other.getSchedule();
@@ -135,7 +132,6 @@ public class TimeTablerController {
             }
         }
 
-        // Check lecturer clash
         if (course.getLecturer() != null) {
             for (Course other : courseRepo.findBySemester(SEMESTER)) {
                 if (other.getId().equals(courseId)) continue;

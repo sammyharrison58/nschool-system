@@ -50,7 +50,6 @@ public class Course {
         this.semester = semester;
     }
 
-    // Getters & Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
