@@ -66,7 +66,7 @@ cd CRSS-Web
 mvn spring-boot:run
 ```
 
-Then open: **http://localhost:8081**
+Then open: **http://localhost:8082**
 
 ### Option 2 – IntelliJ IDEA
 1. File → Open → select the `CRSS-Web` folder
@@ -76,7 +76,7 @@ Then open: **http://localhost:8081**
 ### Option 3 – Visual Studio Code
 1. Open the `CRSS-Web` folder as the workspace.
 2. Open `CrssApplication.java` and click **Run** above `main`, or select **Run CRSS Web (Java 17)** in the Run and Debug panel and press **F5**.
-3. VS Code builds with the Maven wrapper and opens the app at **http://localhost:8081**.
+3. VS Code builds with the Maven wrapper and opens the app at **http://localhost:8082**.
 
 ### Option 4 – Build JAR
 ```bash
@@ -141,6 +141,6 @@ CRSS-Web/
 
 ## Notes
 - Database is **in-memory (H2)** – data resets when the app stops.
-- H2 console available at http://localhost:8081/h2-console  
+- H2 console available at http://localhost:8082/h2-console  
   (JDBC URL: `jdbc:h2:mem:crssdb`, user: `sa`, password: empty)
 - Schedule generator uses a greedy algorithm that respects room and lecturer availability.

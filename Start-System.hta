@@ -74,20 +74,20 @@
         }
 
         function openBrowser() {
-            log("Opening http://localhost:8081...");
+            log("Opening http://localhost:8082...");
             try {
                 var shell = new ActiveXObject("WScript.Shell");
-                shell.Run("cmd.exe /c start http://localhost:8081", 0, false);
+                shell.Run("cmd.exe /c start http://localhost:8082", 0, false);
             } catch (e) {
                 log("Error opening browser: " + e.message);
             }
         }
 
         function stopServer() {
-            log("Stopping server on port 8081...");
+            log("Stopping server on port 8082...");
             try {
                 var shell = new ActiveXObject("WScript.Shell");
-                shell.Run('powershell -Command "Get-NetTCPConnection -LocalPort 8081 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }"', 0, true);
+                shell.Run('powershell -Command "Get-NetTCPConnection -LocalPort 8082 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }"', 0, true);
                 log("Server stopped successfully.");
             } catch (e) {
                 log("Error stopping server: " + e.message);
@@ -98,7 +98,7 @@
             log("Opening H2 Console...");
             try {
                 var shell = new ActiveXObject("WScript.Shell");
-                shell.Run("cmd.exe /c start http://localhost:8081/h2-console", 0, false);
+                shell.Run("cmd.exe /c start http://localhost:8082/h2-console", 0, false);
             } catch (e) {
                 log("Error opening H2 console: " + e.message);
             }
@@ -112,7 +112,7 @@
             <p>Course Registration &amp; Scheduling System (CCS 3201)</p>
         </div>
         <div class="badge badge-online">
-            <span class="status-dot dot-green"></span> Port 8081
+            <span class="status-dot dot-green"></span> Port 8082
         </div>
     </div>
 
@@ -167,7 +167,7 @@
     </div>
 
     <div class="footer">
-        SPAS CRSS Web 1.0.0 &bull; Java 17 &amp; Spring Boot 3.2.5 &bull; Local Port 8081
+        SPAS CRSS Web 1.0.0 &bull; Java 17 &amp; Spring Boot 3.2.5 &bull; Local Port 8082
     </div>
 </body>
 </html>

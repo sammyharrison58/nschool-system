@@ -8,8 +8,8 @@ echo.
 
 cd /d "%~dp0"
 
-echo [1/3] Checking if system is already running on port 8081...
-netstat -ano | findstr :8081 | findstr LISTENING >nul
+echo [1/3] Checking if system is already running on port 8082...
+netstat -ano | findstr :8082 | findstr LISTENING >nul
 if %errorlevel% equ 0 (
     echo [INFO] System is already running!
     goto open_browser
@@ -29,24 +29,24 @@ if not exist "target\crss-web-1.0.0.jar" (
 echo [3/3] Starting CRSS Web Server in background...
 start "CRSS-Web-Server" /min java -jar .\target\crss-web-1.0.0.jar
 
-echo Waiting for server to initialize on http://localhost:8081...
+echo Waiting for server to initialize on http://localhost:8082...
 :wait_loop
 timeout /t 2 /nobreak >nul
-netstat -ano | findstr :8081 | findstr LISTENING >nul
+netstat -ano | findstr :8082 | findstr LISTENING >nul
 if %errorlevel% neq 0 (
     echo Still starting... please wait...
     goto wait_loop
 )
 
 :open_browser
-echo [SUCCESS] System is live at http://localhost:8081
+echo [SUCCESS] System is live at http://localhost:8082
 echo Opening default web browser...
-start http://localhost:8081
+start http://localhost:8082
 
 echo.
 echo ========================================================
 echo System is running!
-echo URL: http://localhost:8081
+echo URL: http://localhost:8082
 echo Demo Accounts:
 echo   - Student:     STU001 / stu123
 echo   - Lecturer:    LEC001 / lec123
