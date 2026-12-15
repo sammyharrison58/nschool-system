@@ -2,12 +2,15 @@
 
 **Full-stack web application** for CCS 3201 Software Engineering Principles.
 
+**Live Deployment (Railway):** https://nschool-system-production.up.railway.app
+
 Built with:
-- **Java 17** + **Spring Boot 3**
+- **Java 17** + **Spring Boot 3** (`3.2.5`)
 - **Spring Security** (role-based login)
 - **Spring Data JPA** + **H2** in-memory database
 - **Thymeleaf** templates
 - **HTML5 / CSS3** modern responsive UI
+- **Docker** (multi-stage Maven + Eclipse Temurin 17 JRE Alpine image)
 
 ---
 
@@ -54,34 +57,59 @@ Built with:
 
 ## Requirements
 - **Java 17** or later
-- **Maven 3.6+**
+- **Maven 3.6+** (or use the included Maven Wrapper `./mvnw` / `mvnw.cmd`)
+- **Docker** (optional, for containerized builds)
 
 ---
 
-## How to Run
+## How to Run Locally
 
-### Option 1 – Maven (recommended)
+### Option 1 – Windows Launcher
+- Double-click **`Start-System.bat`** (builds the JAR if missing, starts the server on port `8082`, and opens the browser), or
+- Open **`Start-System.hta`** (desktop GUI launcher) / **`Start-Launcher.html`** (browser status dashboard with quick demo links).
+
+### Option 2 – Maven / Maven Wrapper (recommended)
 ```bash
-cd CRSS-Web
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
+(Or `mvn spring-boot:run` if Maven is installed globally; on Windows use `.\mvnw.cmd spring-boot:run`.)
 
 Then open: **http://localhost:8082**
 
-### Option 2 – IntelliJ IDEA
-1. File → Open → select the `CRSS-Web` folder
-2. Wait for Maven to download dependencies
-3. Run `CrssApplication.java`
+### Option 3 – Visual Studio Code / IntelliJ IDEA
+1. Open the project folder as the workspace/project.
+2. Wait for Maven dependencies to resolve.
+3. Run `CrssApplication.java` (in VS Code, select **Run CRSS Web (Java 17)** and press **F5**).
+4. Open **http://localhost:8082**.
 
-### Option 3 – Visual Studio Code
-1. Open the `CRSS-Web` folder as the workspace.
-2. Open `CrssApplication.java` and click **Run** above `main`, or select **Run CRSS Web (Java 17)** in the Run and Debug panel and press **F5**.
-3. VS Code builds with the Maven wrapper and opens the app at **http://localhost:8082**.
-
-### Option 4 – Build JAR
+### Option 4 – Build & Run Executable JAR
 ```bash
-mvn clean package
+./mvnw clean package
 java -jar target/crss-web-1.0.0.jar
+```
+
+---
+
+## Cloud Deployment (Docker & Railway)
+
+This application is a Java / Spring Boot server app and is configured for container/JVM hosting (such as **Railway** or **Render**) rather than static hosts like Netlify.
+
+- **`Dockerfile`**: Multi-stage build (`maven:3.9-eclipse-temurin-17-alpine` → `eclipse-temurin:17-jre-alpine` running as non-root `appuser`). Mirrors dependencies through Maven Central (`https://repo.maven.apache.org/maven2`) during Docker builds for fast cloud builds while keeping `pom.xml` intact.
+- **`.dockerignore` / `.railwayignore`**: Excludes `.git/`, `target/`, `.vscode/`, and Windows launcher files from build/upload contexts.
+- **`src/main/resources/application.properties`**:
+  - `server.port=${PORT:8082}` binds to the platform-injected `$PORT` in production and defaults to `8082` locally.
+  - `server.forward-headers-strategy=framework` ensures Spring Boot and Spring Security honor reverse-proxy `X-Forwarded-*` headers over HTTPS.
+
+### Deploy / Redeploy to Railway
+```bash
+railway up -y
+```
+Live URL: **https://nschool-system-production.up.railway.app**
+
+### Run Locally with Docker
+```bash
+docker build -t crss-web .
+docker run -p 8082:8082 crss-web
 ```
 
 ---
@@ -119,28 +147,34 @@ java -jar target/crss-web-1.0.0.jar
 ---
 
 ## Project Structure
-```
-CRSS-Web/
+```text
+nschool-system/
 ├── pom.xml
+├── mvnw / mvnw.cmd
+├── Dockerfile
+├── .dockerignore
+├── .railwayignore
 ├── README.md
+├── Start-Launcher.html
+├── Start-System.bat
+├── Start-System.hta
 └── src/main/
     ├── java/com/spas/crss/
     │   ├── CrssApplication.java
-    │   ├── config/          (Security + DataSeeder)
-    │   ├── controller/      (Auth, Student, Lecturer, CoD)
+    │   ├── config/          (SecurityConfig + DataSeeder)
+    │   ├── controller/      (Auth, Student, Lecturer, CoD, TimeTabler)
     │   ├── model/           (User, Course, Registration, Schedule)
     │   ├── repository/      (JPA repositories)
     │   └── service/         (Registration + Schedule logic)
     └── resources/
         ├── application.properties
         ├── static/css/style.css
-        └── templates/       (login + role dashboards)
+        └── templates/       (login, fragments, cod, lecturer, student, timetabler)
 ```
 
 ---
 
 ## Notes
-- Database is **in-memory (H2)** – data resets when the app stops.
-- H2 console available at http://localhost:8082/h2-console  
-  (JDBC URL: `jdbc:h2:mem:crssdb`, user: `sa`, password: empty)
+- Database is **in-memory (H2)** (`jdbc:h2:mem:crssdb`, `create-drop`) – data resets whenever the app or container restarts/redeploys.
+- H2 console is available at `/h2-console` (locally: http://localhost:8082/h2-console; JDBC URL: `jdbc:h2:mem:crssdb`, user: `sa`, password: empty).
 - Schedule generator uses a greedy algorithm that respects room and lecturer availability.

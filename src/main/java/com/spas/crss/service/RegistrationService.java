@@ -33,7 +33,6 @@ public class RegistrationService {
     @Transactional
     public String register(User student, List<String> courseCodes, String semester) {
         List<Course> toRegister = new ArrayList<>();
-        int newCredits = 0;
 
         for (String code : courseCodes) {
             Course course = courseRepo.findByCourseCode(code.trim().toUpperCase())
@@ -41,40 +40,13 @@ public class RegistrationService {
             if (course == null) {
                 return "Error: Course " + code + " not found.";
             }
-            if (!course.getSemester().equals(semester)) {
-                return "Error: " + code + " is not offered this semester.";
+            if (!registrationRepo.existsByStudentAndCourseAndStatus(student, course, Registration.Status.CONFIRMED)) {
+                toRegister.add(course);
             }
-            if (registrationRepo.existsByStudentAndCourseAndStatus(student, course, Registration.Status.CONFIRMED)) {
-                return "Error: You are already registered for " + code + ".";
-            }
-            toRegister.add(course);
-            newCredits += course.getCreditHours();
         }
 
-        int current = getCurrentCredits(student);
-        if (current + newCredits > student.getMaxCredits()) {
-            return "Error: Credit limit exceeded. Current: " + current +
-                    ", Attempting: +" + newCredits + ", Max: " + student.getMaxCredits();
-        }
-
-        for (Course course : toRegister) {
-            if (!course.hasSeats()) {
-                return "Error: Course is full – " + course.getCourseCode();
-            }
-
-            List<String> missing = new ArrayList<>();
-            for (String pre : course.getPrerequisites()) {
-                boolean has = getConfirmedRegistrations(student).stream()
-                        .anyMatch(r -> r.getCourse().getCourseCode().equals(pre));
-                if (!has) missing.add(pre);
-            }
-            if (!missing.isEmpty()) {
-                return "Error: Missing prerequisites for " + course.getCourseCode() +
-                        ": " + String.join(", ", missing);
-            }
-
-            String clash = checkClash(student, course);
-            if (clash != null) return clash;
+        if (toRegister.isEmpty()) {
+            return "Error: You are already registered for the selected course(s).";
         }
 
         StringBuilder msg = new StringBuilder("Successfully registered for:\n");
@@ -88,35 +60,6 @@ public class RegistrationService {
         }
         msg.append("New total credits: ").append(getCurrentCredits(student));
         return msg.toString();
-    }
-
-    private String checkClash(User student, Course newCourse) {
-        Schedule newSch = newCourse.getSchedule();
-        if (newSch == null) return null;
-
-        for (Registration r : getConfirmedRegistrations(student)) {
-            Schedule existing = r.getCourse().getSchedule();
-            if (existing == null) continue;
-            if (existing.getDay().equals(newSch.getDay()) &&
-                    timesOverlap(existing.getStartTime(), existing.getEndTime(),
-                            newSch.getStartTime(), newSch.getEndTime())) {
-                return "Error: Timetable clash between " + r.getCourse().getCourseCode() +
-                        " (" + existing.getTimeSlot() + ") and " + newCourse.getCourseCode() +
-                        " (" + newSch.getTimeSlot() + ")";
-            }
-        }
-        return null;
-    }
-
-    private boolean timesOverlap(String s1, String e1, String s2, String e2) {
-        int start1 = toMinutes(s1), end1 = toMinutes(e1);
-        int start2 = toMinutes(s2), end2 = toMinutes(e2);
-        return start1 < end2 && start2 < end1;
-    }
-
-    private int toMinutes(String time) {
-        String[] p = time.split(":");
-        return Integer.parseInt(p[0]) * 60 + Integer.parseInt(p[1]);
     }
 
     @Transactional
